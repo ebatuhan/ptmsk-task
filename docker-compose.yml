@@ -1,0 +1,38 @@
+services:
+  ptmk-task:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ptmk-service
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ptmk
+      SPRING_DATASOURCE_USERNAME: ptmk
+      SPRING_DATASOURCE_PASSWORD: ptmk_password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17
+    container_name: postgres-ptmk
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ptmk
+      POSTGRES_USER: ptmk
+      POSTGRES_PASSWORD: ptmk_password
+    volumes:
+      - postgres_ptmk_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ptmk -d ptmk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_ptmk_data:

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: ptmk-task
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ptmk}
+    username: ${SPRING_DATASOURCE_USERNAME:ptmk}
+    password: ${SPRING_DATASOURCE_PASSWORD:ptmk_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
